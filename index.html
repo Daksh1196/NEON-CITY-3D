@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON VICE // 2099</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Start / Pause Overlay -->
+  <div id="overlay" class="overlay">
+    <div class="overlay-card">
+      <div class="badge">OPEN-WORLD CYBERPUNK PROTOTYPE</div>
+      <h1>NEON VICE <span>// 2099</span></h1>
+      <p class="subtitle">Explore the neon metropolis, hijack cyber-cars, battle NCPD drones, and survive the night.</p>
+      <div class="controls-grid">
+        <div><kbd>W A S D</kbd> Move / Drive</div>
+        <div><kbd>MOUSE</kbd> Look / Aim</div>
+        <div><kbd>LMB</kbd> Fire Weapon</div>
+        <div><kbd>R</kbd> Reload</div>
+        <div><kbd>1 2 3</kbd> Switch Weapon</div>
+        <div><kbd>F</kbd> Enter / Exit Car</div>
+        <div><kbd>SPACE</kbd> Jump / Handbrake</div>
+        <div><kbd>SHIFT</kbd> Sprint / Nitro</div>
+      </div>
+      <button id="start-btn" class="cyber-btn">ENTER NIGHT CITY</button>
+    </div>
+  </div>
+
+  <!-- Flatlined / Wasted Overlay -->
+  <div id="wasted-overlay" class="overlay hidden">
+    <div class="overlay-card wasted-card">
+      <h1 class="wasted-title">FLATLINED</h1>
+      <p>Trauma Team is en route. Respawning in <span id="respawn-timer">3</span>s...</p>
+    </div>
+  </div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hud hidden">
+    <!-- Top Left: Minimap + Wanted -->
+    <div class="hud-top-left">
+      <div class="minimap-frame">
+        <canvas id="minimap" width="170" height="170"></canvas>
+        <div class="minimap-label">SECTOR 04 // NIGHT CITY</div>
+      </div>
+      <div id="wanted-bar" class="wanted-bar">
+        <span class="star" data-star="1">★</span>
+        <span class="star" data-star="2">★</span>
+        <span class="star" data-star="3">★</span>
+        <span class="star" data-star="4">★</span>
+        <span class="star" data-star="5">★</span>
+      </div>
+    </div>
+
+    <!-- Top Right: Stats & Cash -->
+    <div class="hud-top-right">
+      <div class="cash-display" id="cash-display">$ 1,500</div>
+      <div class="bars-panel">
+        <div class="bar-row">
+          <span class="bar-label">HP</span>
+          <div class="bar-track"><div id="hp-fill" class="bar-fill hp-fill" style="width: 100%"></div></div>
+          <span id="hp-text" class="bar-val">100</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">AR</span>
+          <div class="bar-track"><div id="armor-fill" class="bar-fill armor-fill" style="width: 100%"></div></div>
+          <span id="armor-text" class="bar-val">100</span>
+        </div>
+      </div>
+      <div class="fps-counter" id="fps-counter">60 FPS</div>
+    </div>
+
+    <!-- Center Crosshair & Prompts -->
+    <div id="crosshair" class="crosshair">
+      <div class="ch-dot"></div>
+      <div class="ch-line top"></div>
+      <div class="ch-line bottom"></div>
+      <div class="ch-line left"></div>
+      <div class="ch-line right"></div>
+    </div>
+    <div id="hitmarker" class="hitmarker hidden"></div>
+
+    <div id="prompt-box" class="prompt-box hidden">Press <kbd>F</kbd> to enter vehicle</div>
+    <div id="kill-feed" class="kill-feed"></div>
+
+    <!-- Bottom Right: Weapon or Speedometer -->
+    <div class="hud-bottom-right">
+      <div id="weapon-panel" class="cyber-panel">
+        <div class="weapon-name" id="weapon-name">KESTREL-9 PISTOL</div>
+        <div class="weapon-ammo"><span id="ammo-mag">12</span> <small>/ <span id="ammo-reserve">∞</span></small></div>
+        <div class="weapon-slots">
+          <span class="slot active" data-slot="0">[1] PISTOL</span>
+          <span class="slot" data-slot="1">[2] PULSE RIFLE</span>
+          <span class="slot" data-slot="2">[3] SHOTGUN</span>
+        </div>
+      </div>
+
+      <div id="vehicle-panel" class="cyber-panel hidden">
+        <div class="vehicle-name" id="vehicle-name">QUADRA V-TECH</div>
+        <div class="speedo"><span id="speed-val">0</span> <small>KM/H</small></div>
+        <div class="vehicle-hint">[SPACE] Drift &nbsp;|&nbsp; [SHIFT] Boost &nbsp;|&nbsp; [F] Exit</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
